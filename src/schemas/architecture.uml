@@ -1,0 +1,28 @@
+@startuml Hangukmon Architecture
+
+package "Hangukmun" {
+  [Auth Module]
+  [User Module]
+  [School Module]
+  [Resume Module]
+  [Application Module]
+  [Corporate Module]
+  [Media Module]
+  [Common Module]
+}
+
+database "PostgreSQL Database"
+[TypeORM Layer]
+
+[Auth Module] --> [User Module]
+[School Module] --> [User Module]
+[Resume Module] --> [User Module]
+[Application Module] --> [User Module]
+[Application Module] --> [School Module]
+[Application Module] --> [Resume Module]
+[Corporate Module] --> [User Module]
+
+[NestJS Application] --> [TypeORM Layer]
+[TypeORM Layer] --> [PostgreSQL Database]
+
+@enduml

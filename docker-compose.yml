@@ -1,0 +1,18 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hangkumon-env
+    image: img
+    ports:
+      - "port:4000"
+    env_file:
+      - .env
+    networks:
+      - hangkumon_network
+    restart: unless-stopped
+
+networks:
+  hangkumon_network:
+    driver: bridge

@@ -1,0 +1,19 @@
+{
+    "messages": {
+        "getAllSuccess": "Danh sách ứng dụng được truy xuất thành công",
+        "getAllFailed": "Lấy danh sách ứng dụng thất bại",
+        "getByIdSuccess": "Lấy thông tin ứng dụng thành công",
+        "getByIdFailed": "Lấy thông tin ứng dụng thất bại",
+        "createSuccess": "Tạo ứng dụng thành công",
+        "createFailed": "Tạo ứng dụng thất bại",
+        "updateSuccess": "Cập nhật ứng dụng thành công",
+        "updateFailed": "Cập nhật ứng dụng thất bại",
+        "deleteSuccess": "Xóa ứng dụng thành công",
+        "deleteFailed": "Xóa ứng dụng thất bại",
+        "notFound": "Không tìm thấy ứng dụng với ID '{id}'",
+        "fetchSuccess": "Lấy danh sách ứng dụng thành công",
+        "fetchFailed": "Lấy danh sách ứng dụng thất bại",
+        "alreadyApplied": "Bạn đã nộp đơn theo thông báo của trường này",
+        "applicationNotFound": "Không tìm thấy đơn đăng ký cho thông báo này"
+    }
+}

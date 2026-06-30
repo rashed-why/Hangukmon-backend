@@ -1,0 +1,12 @@
+{
+  "messages": {
+    "createSuccess": "Ghi chú đã được tạo thành công",
+    "updateSuccess": "Ghi chú đã được cập nhật thành công",
+    "deleteSuccess": "Ghi chú đã được xóa thành công",
+    "fetchSuccess": "Ghi chú đã được lấy thành công",
+    "createFailed": "Không thể tạo ghi chú",
+    "updateFailed": "Không thể cập nhật ghi chú",
+    "deleteFailed": "Không thể xóa ghi chú",
+    "fetchFailed": "Không thể lấy ghi chú"
+  }
+}

@@ -1,0 +1,16 @@
+{
+    "messages": {
+      "getAllSuccess": "Đã lấy cấu hình thành công.",
+      "getAllFailed": "Lấy cấu hình không thành công.",
+      "createSuccess": "Cấu hình đã được tạo thành công.",
+      "createFailed": "Tạo cấu hình không thành công.",
+      "updateSuccess": "Cấu hình đã được cập nhật thành công.",
+      "updateFailed": "Cập nhật cấu hình không thành công.",
+      "deleteSuccess": "Cấu hình đã được xóa thành công.",
+      "deleteFailed": "Xóa cấu hình không thành công.",
+      "getByKeySuccess": "Cấu hình với khóa '{key}' đã được tìm thấy.",
+      "getByKeyFailed": "Lấy cấu hình với khóa '{key}' không thành công.",
+      "notFound": "Không tìm thấy cấu hình với khóa '{key}'."
+    }
+  }
+  

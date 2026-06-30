@@ -1,0 +1,135 @@
+{
+  "vpc-provider:account=490393902061:filter.tag:Name=mufin-vpc:region=ap-northeast-2:returnAsymmetricSubnets=true": {
+    "vpcId": "vpc-05c7b3e768d579545",
+    "vpcCidrBlock": "10.8.0.0/16",
+    "ownerAccountId": "490393902061",
+    "availabilityZones": [],
+    "subnetGroups": [
+      {
+        "name": "MufinSbnPrivate",
+        "type": "Isolated",
+        "subnets": [
+          {
+            "subnetId": "subnet-082bc12b00181ed9e",
+            "cidr": "10.8.48.0/24",
+            "availabilityZone": "ap-northeast-2a",
+            "routeTableId": "rtb-0e65094c04b8d4057"
+          },
+          {
+            "subnetId": "subnet-0ba36011b85766013",
+            "cidr": "10.8.49.0/24",
+            "availabilityZone": "ap-northeast-2b",
+            "routeTableId": "rtb-0f7654bc8c3e91def"
+          },
+          {
+            "subnetId": "subnet-09959d5b682a353f7",
+            "cidr": "10.8.50.0/24",
+            "availabilityZone": "ap-northeast-2c",
+            "routeTableId": "rtb-0b0e349b0824447c0"
+          }
+        ]
+      },
+      {
+        "name": "MufinSbnPublic",
+        "type": "Public",
+        "subnets": [
+          {
+            "subnetId": "subnet-07d640ecb3457cc92",
+            "cidr": "10.8.0.0/20",
+            "availabilityZone": "ap-northeast-2a",
+            "routeTableId": "rtb-025a3b6f3f40da1dd"
+          },
+          {
+            "subnetId": "subnet-06a3168bba087ade6",
+            "cidr": "10.8.16.0/20",
+            "availabilityZone": "ap-northeast-2b",
+            "routeTableId": "rtb-04ff346b6142ffc66"
+          },
+          {
+            "subnetId": "subnet-0eb25bf1368dd75c1",
+            "cidr": "10.8.32.0/20",
+            "availabilityZone": "ap-northeast-2c",
+            "routeTableId": "rtb-08fd377194dbd9493"
+          }
+        ]
+      }
+    ]
+  },
+  "load-balancer:account=490393902061:loadBalancerArn=arn$:aws$:elasticloadbalancing$:ap-northeast-2$:490393902061$:loadbalancer/app/mufin-custom-common-utils/ae2c2423d124e90e:loadBalancerType=application:region=ap-northeast-2": {
+    "loadBalancerArn": "arn:aws:elasticloadbalancing:ap-northeast-2:490393902061:loadbalancer/app/mufin-custom-common-utils/ae2c2423d124e90e",
+    "loadBalancerCanonicalHostedZoneId": "ZWKZPGTI48KDX",
+    "loadBalancerDnsName": "mufin-custom-common-utils-680682334.ap-northeast-2.elb.amazonaws.com",
+    "vpcId": "vpc-05c7b3e768d579545",
+    "securityGroupIds": [
+      "sg-059ec7dbb05960728"
+    ],
+    "ipAddressType": "ipv4"
+  },
+  "load-balancer-listener:account=490393902061:listenerArn=arn$:aws$:elasticloadbalancing$:ap-northeast-2$:490393902061$:listener/app/mufin-custom-common-utils/ae2c2423d124e90e/664a8b0782c13d79:loadBalancerType=application:region=ap-northeast-2": {
+    "listenerArn": "arn:aws:elasticloadbalancing:ap-northeast-2:490393902061:listener/app/mufin-custom-common-utils/ae2c2423d124e90e/664a8b0782c13d79",
+    "listenerPort": 443,
+    "securityGroupIds": [
+      "sg-059ec7dbb05960728"
+    ]
+  },
+  "vpc-provider:account=490393902061:filter.vpc-id=vpc-05c7b3e768d579545:region=ap-northeast-2:returnAsymmetricSubnets=true": {
+    "vpcId": "vpc-05c7b3e768d579545",
+    "vpcCidrBlock": "10.8.0.0/16",
+    "ownerAccountId": "490393902061",
+    "availabilityZones": [],
+    "subnetGroups": [
+      {
+        "name": "MufinSbnPrivate",
+        "type": "Isolated",
+        "subnets": [
+          {
+            "subnetId": "subnet-082bc12b00181ed9e",
+            "cidr": "10.8.48.0/24",
+            "availabilityZone": "ap-northeast-2a",
+            "routeTableId": "rtb-0e65094c04b8d4057"
+          },
+          {
+            "subnetId": "subnet-0ba36011b85766013",
+            "cidr": "10.8.49.0/24",
+            "availabilityZone": "ap-northeast-2b",
+            "routeTableId": "rtb-0f7654bc8c3e91def"
+          },
+          {
+            "subnetId": "subnet-09959d5b682a353f7",
+            "cidr": "10.8.50.0/24",
+            "availabilityZone": "ap-northeast-2c",
+            "routeTableId": "rtb-0b0e349b0824447c0"
+          }
+        ]
+      },
+      {
+        "name": "MufinSbnPublic",
+        "type": "Public",
+        "subnets": [
+          {
+            "subnetId": "subnet-07d640ecb3457cc92",
+            "cidr": "10.8.0.0/20",
+            "availabilityZone": "ap-northeast-2a",
+            "routeTableId": "rtb-025a3b6f3f40da1dd"
+          },
+          {
+            "subnetId": "subnet-06a3168bba087ade6",
+            "cidr": "10.8.16.0/20",
+            "availabilityZone": "ap-northeast-2b",
+            "routeTableId": "rtb-04ff346b6142ffc66"
+          },
+          {
+            "subnetId": "subnet-0eb25bf1368dd75c1",
+            "cidr": "10.8.32.0/20",
+            "availabilityZone": "ap-northeast-2c",
+            "routeTableId": "rtb-08fd377194dbd9493"
+          }
+        ]
+      }
+    ]
+  },
+  "security-group:account=490393902061:region=ap-northeast-2:securityGroupId=sg-059ec7dbb05960728": {
+    "securityGroupId": "sg-059ec7dbb05960728",
+    "allowAllOutbound": false
+  }
+}

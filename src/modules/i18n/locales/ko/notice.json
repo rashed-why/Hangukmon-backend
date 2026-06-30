@@ -1,0 +1,17 @@
+{
+    "messages": {
+        "getAllSuccess": "공지 목록을 성공적으로 가져왔습니다",
+        "getAllFailed": "공지 목록을 가져오는 데 실패했습니다",
+        "getByIdSuccess": "공지를 성공적으로 가져왔습니다",
+        "getByIdFailed": "공지를 가져오는 데 실패했습니다",
+        "createSuccess": "공지가 성공적으로 생성되었습니다",
+        "createFailed": "공지 생성에 실패했습니다",
+        "updateSuccess": "공지가 성공적으로 업데이트되었습니다",
+        "updateFailed": "공지 업데이트에 실패했습니다",
+        "deleteSuccess": "공지가 성공적으로 삭제되었습니다",
+        "deleteFailed": "공지 삭제에 실패했습니다",
+        "notFound": "ID가 '{id}'인 공지를 찾을 수 없습니다",
+        "fetchSuccess": "공지 목록을 성공적으로 가져왔습니다",
+        "fetchFailed": "공지 목록을 가져오는 데 실패했습니다"
+    }
+}

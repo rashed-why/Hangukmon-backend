@@ -1,0 +1,591 @@
+// Main database schema for Hangukmon Backend
+// Updated as of September 2025
+
+// USER MANAGEMENT TABLES
+Table users {
+  id uuid [pk]
+  adminId varchar [unique]
+  membershipStatus enum
+  email varchar
+  phone varchar [null]
+  password varchar [null]
+  roles enum[]
+  membershipType enum
+  agreeToAllTerms boolean [default: true]
+  agreeToMarketing boolean [default: true]
+  agreeToPersonalInfoUse boolean [default: true]
+  isVerified boolean [default: false]
+  isDisabled boolean [default: true]
+  providerType enum [default: 'LOCAL']
+  createdAt timestamp
+  updatedAt timestamp
+  deletedAt timestamp [null]
+}
+
+Table user_profiles {
+  id uuid [pk]
+  user_id uuid [unique, ref: > users.id]
+  phone varchar [null]
+  full_name varchar
+  phone_verified boolean [default: false]
+  email_verified boolean [default: false]
+  country_code varchar [default: '82']
+  language_code varchar [default: 'KR']
+  profile_image varchar [null]
+  study_abroad_support_status jsonb
+  employment_support_status jsonb
+  resume_completion_rate int [default: 0]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table email_verifications {
+  id uuid [pk]
+  user uuid [ref: > users.id]
+  token varchar [unique]
+  expiresAt timestamp
+  verifiedAt timestamp [null]
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+Table phone_verifications {
+  id uuid [pk]
+  user uuid [null, ref: > users.id]
+  phone varchar
+  otpCode varchar
+  expiresAt timestamp
+  verifiedAt timestamp [null]
+  purpose enum
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+Table password_resets {
+  id uuid [pk]
+  user uuid [ref: > users.id]
+  resetToken varchar [unique]
+  expiresAt timestamp
+  usedAt timestamp [null]
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+Table login_attempts {
+  id uuid [pk]
+  user uuid [ref: > users.id]
+  attemptCount int [default: 0]
+  lastAttemptAt timestamp [null]
+  isLocked boolean [default: false]
+  lockedUntil timestamp [null]
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+Table user_auth {
+  id uuid [pk]
+  user uuid [ref: > users.id]
+  provider varchar
+  providerUserId varchar
+  accessToken varchar [null]
+  refreshToken varchar [null]
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+// RESUME MANAGEMENT TABLES
+Table resumes {
+  id uuid [pk]
+  user uuid [ref: > users.id]
+  title varchar
+  gender varchar
+  yearOfBirth int
+  email varchar
+  primaryOccupation varchar
+  secondaryOccupation varchar [null]
+  jobsAndSkills text
+  desiredSalary float [null]
+  salaryType enum [default: 'DIRECT']
+  jobSeekerScore int
+  jobSeekerStatus boolean [default: false]
+  personalResume varchar[] [null]
+  selfIntroduction varchar[] [null]
+  portfolio varchar[] [null]
+  topikOrEnglishTranscript varchar[] [null]
+  relatedQualifications varchar[] [null]
+  koreanLangCourseCertAtDomesticUni varchar[] [null]
+  etc varchar[] [null]
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+Table study_resumes {
+  id uuid [pk]
+  user uuid [ref: > users.id]
+  email varchar
+  gender varchar [default: 'male', null]
+  yearOfBirth int
+  studentType enum
+  proofOfUniversityAttendance varchar[] [null]
+  universityTranscript varchar[] [null]
+  certOfForeignNationalityFather varchar[] [null]
+  applicationForAdmission varchar[] [null]
+  selfIntroduction varchar[] [null]
+  academicConsentForm varchar[] [null]
+  highSchoolGraduationCert varchar[] [null]
+  highSchoolTranscript varchar[] [null]
+  certOfForeignNationalityMother varchar[] [null]
+  certOfForeignNationalityApplicant varchar[] [null]
+  certOfFamilyRelationship varchar[] [null]
+  copyOfAlienRegCard varchar[] [null]
+  topikOrEnglishTranscript varchar[] [null]
+  bankStatement varchar[] [null]
+  koreanLangCourseCertAtDomesticUni varchar[] [null]
+  etc varchar[] [null]
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+Table resume_educations {
+  id uuid [pk]
+  resume uuid [ref: > resumes.id]
+  isCurrent boolean
+  admissionYear varchar(7)
+  graduationYear varchar(7)
+  schoolName varchar
+  majorsAndDegrees varchar
+  graduationCategory enum
+  degree enum [null]
+  activityDetails text
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+Table resume_careers {
+  id uuid [pk]
+  resume uuid [ref: > resumes.id]
+  isNewbie boolean [default: false]
+  isCurrentlyEmployed boolean [default: false]
+  employmentYearAndMonth varchar(7) [null]
+  retirementYearAndMonth varchar(7) [null]
+  companyName varchar
+  departmentAndPosition varchar
+  annualSalary varchar
+  employmentType enum
+  details text
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+Table resume_certifications {
+  id uuid [pk]
+  resume uuid [ref: > resumes.id]
+  awardedActivities varchar
+  awardDetails varchar
+  awardedDate timestamp
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+Table resume_languages {
+  id uuid [pk]
+  resume uuid [ref: > resumes.id]
+  languageName varchar
+  proficiencyLevel varchar
+  testDetails varchar
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+// SCHOOL MANAGEMENT TABLES
+Table schools {
+  id uuid [pk]
+  name varchar
+  name_en varchar [null]
+  name_vi varchar [null]
+  school_requirement text [null]
+  school_requirement_en text [null]
+  school_requirement_vi text [null]
+  region varchar
+  introduction text
+  introduction_en text [null]
+  introduction_vi text [null]
+  address varchar
+  street varchar [null]
+  phoneNumber varchar
+  websiteUrl varchar [null]
+  popularDepartments varchar
+  popularDepartments_en varchar [null]
+  popularDepartments_vi varchar [null]
+  characteristics text
+  characteristics_en text [null]
+  characteristics_vi text [null]
+  employmentRate varchar
+  freshmanCompetitionRate varchar
+  numberOfRecruits int [null]
+  numberOfApplicants int [null]
+  createdBy uuid [ref: > users.id]
+  subscriberId uuid [null, ref: > users.id]
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+Table school_images {
+  id uuid [pk]
+  school uuid [ref: > schools.id]
+  imageUrl varchar
+  sortOrder int [null]
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+Table school_notices {
+  id uuid [pk]
+  school uuid [ref: > schools.id]
+  
+  // Korean (Default)
+  title varchar
+  details text
+  requiredDocuments text [null]
+  qualifications text [null]
+  preferentialTreatments text [null]
+  benefitsAndWelfare text [null]
+  studyAbroadSelection text [null]
+  address text [null]
+  street text [null]
+  
+  // English
+  title_en varchar [null]
+  details_en text [null]
+  requiredDocuments_en text [null]
+  qualifications_en text [null]
+  preferentialTreatments_en text [null]
+  benefitsAndWelfare_en text [null]
+  studyAbroadSelection_en text [null]
+  address_en text [null]
+  
+  // Vietnamese
+  title_vi varchar [null]
+  details_vi text [null]
+  requiredDocuments_vi text [null]
+  qualifications_vi text [null]
+  preferentialTreatments_vi text [null]
+  benefitsAndWelfare_vi text [null]
+  studyAbroadSelection_vi text [null]
+  address_vi text [null]
+  
+  // Other Fields
+  deadlineStart date [default: `CURRENT_DATE`]
+  deadlineEnd date [default: `CURRENT_DATE + INTERVAL '1 month'`]
+  expose enum [default: 'EXPOSE']
+  situation enum [default: 'EXPECTED']
+  attachments varchar[] [null]
+  image varchar[] [null]
+  documentationForms varchar[] [null]
+  viewCount int [default: 0]
+  education text
+  degree text
+  specialities enum[] [default: 'AGRICULTURE_FOOD']
+  region text [default: 'seoul']
+  additionalDocuments jsonb [null]
+  createdBy uuid [ref: > users.id]
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+// CORPORATE MANAGEMENT TABLES
+Table corporates {
+  id uuid [pk]
+  name varchar
+  name_en varchar
+  name_vi varchar
+  greetings text
+  greetings_en text
+  greetings_vi text
+  corporate_requirement text [null]
+  corporate_requirement_en text [null]
+  corporate_requirement_vi text [null]
+  address text
+  street varchar [null]
+  address_en text
+  address_vi text
+  history text
+  history_en text
+  history_vi text
+  region varchar [null]
+  phoneNumber varchar
+  homepage varchar [null]
+  numberOfEmployees varchar [null]
+  representativeName varchar
+  createdBy uuid [ref: > users.id]
+  subscriberId uuid [null, ref: > users.id]
+  createdAt timestamp
+  updatedAt timestamp
+  images varchar[] [null]
+}
+
+Table job_notices {
+  id uuid [pk]
+  corporate uuid [null, ref: > corporates.id]
+  school uuid [null, ref: > schools.id]
+  type enum [default: 'CORPORATE']
+  
+  // Korean (Default)
+  title varchar
+  intro text
+  details text
+  requiredExperience text [null]
+  requiredDocuments text [null]
+  qualifications text [null]
+  preferentialTreatments text [null]
+  benefitsAndWelfare text [null]
+  employmentSelection text [null]
+  address text [null]
+  
+  // English
+  title_en varchar [null]
+  intro_en text [null]
+  requiredExperience_en text [null]
+  details_en text [null]
+  requiredDocuments_en text [null]
+  qualifications_en text [null]
+  preferentialTreatments_en text [null]
+  benefitsAndWelfare_en text [null]
+  employmentSelection_en text [null]
+  address_en text [null]
+  
+  // Vietnamese
+  title_vi varchar [null]
+  intro_vi text [null]
+  requiredExperience_vi text [null]
+  details_vi text [null]
+  requiredDocuments_vi text [null]
+  qualifications_vi text [null]
+  preferentialTreatments_vi text [null]
+  benefitsAndWelfare_vi text [null]
+  employmentSelection_vi text [null]
+  address_vi text [null]
+  
+  // Other Fields
+  education text [null]
+  personalHistory text [null]
+  occupation text[]
+  region varchar
+  viewCount int [default: 0]
+  deadlineStart date [default: `CURRENT_DATE`]
+  deadlineEnd date [default: `CURRENT_DATE + INTERVAL '1 month'`]
+  expose enum [default: 'EXPOSE']
+  situation enum [default: 'EXPECTED']
+  attachments varchar[] [null]
+  documentationForms varchar[] [null]
+  image varchar[] [null]
+  additionalDocuments jsonb [null]
+  createdBy uuid [ref: > users.id]
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+// APPLICATION TABLES
+Table school_applications {
+  id uuid [pk]
+  user_id uuid [ref: > users.id]
+  email varchar
+  yearOfBirth int
+  studentType enum
+  notice_id uuid [ref: > school_notices.id]
+  note text [null]
+  status enum [default: 'APPLICATION_COMPLETED']
+  decisionDate timestamp [null]
+  createdAt timestamp
+  updatedAt timestamp
+
+  indexes {
+    (user_id, notice_id) [unique]
+  }
+}
+
+Table school_application_documents {
+  id uuid [pk]
+  school_application_id uuid [null, ref: > school_applications.id]
+  documentType varchar
+  fileUrls varchar[] [null]
+  reason text [null]
+  confirmationResult enum [default: 'AWAIT_REVIEW']
+  uploadedAt timestamp
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+Table job_applications {
+  id uuid [pk]
+  gender varchar
+  yearOfBirth int
+  email varchar
+  user_id uuid [ref: > users.id]
+  primaryOccupation varchar
+  secondaryOccupation varchar [null]
+  jobsAndSkills text
+  desiredSalary float
+  note text [null]
+  notice_id uuid [ref: > job_notices.id]
+  status enum [default: 'APPLICATION_COMPLETED']
+  decisionDate timestamp [null]
+  createdAt timestamp
+  updatedAt timestamp
+
+  indexes {
+    (user_id, notice_id) [unique]
+  }
+}
+
+Table job_application_documents {
+  id uuid [pk]
+  job_application_id uuid [null, ref: > job_applications.id]
+  documentType varchar
+  fileUrls varchar[] [null]
+  reason text [null]
+  confirmationResult enum [default: 'AWAIT_REVIEW']
+  uploadedAt timestamp
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+Table job_application_educations {
+  id uuid [pk]
+  application uuid [ref: > job_applications.id]
+  isCurrent boolean
+  admissionYear varchar(7)
+  graduationYear varchar(7)
+  schoolName varchar
+  majorsAndDegrees varchar
+  graduationCategory enum
+  degree enum [null]
+  activityDetails text
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+Table job_application_careers {
+  id uuid [pk]
+  application uuid [ref: > job_applications.id]
+  isNewbie boolean [default: false]
+  isCurrentlyEmployed boolean [default: false]
+  employmentYearAndMonth varchar(7) [null]
+  retirementYearAndMonth varchar(7) [null]
+  companyName varchar
+  departmentAndPosition varchar
+  annualSalary varchar
+  employmentType enum
+  details text
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+Table job_application_certifications {
+  id uuid [pk]
+  application uuid [ref: > job_applications.id]
+  awardedActivities varchar
+  awardDetails varchar
+  awardedDate timestamp
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+Table job_application_languages {
+  id uuid [pk]
+  application uuid [ref: > job_applications.id]
+  languageName varchar
+  proficiencyLevel varchar
+  testDetails varchar
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+// SCRAP & CHECKLIST TABLES
+Table scrap_schools {
+  id uuid [pk]
+  user uuid [ref: > users.id]
+  school uuid [ref: > schools.id]
+  createdAt timestamp
+  updatedAt timestamp
+
+  indexes {
+    (user, school) [unique]
+  }
+}
+
+Table scrap_notices {
+  id uuid [pk]
+  user uuid [ref: > users.id]
+  noticeId uuid
+  noticeType enum
+  schoolNotice uuid [null, ref: > school_notices.id]
+  corporateNotice uuid [null, ref: > job_notices.id]
+  createdAt timestamp
+  updatedAt timestamp
+
+  indexes {
+    (user, noticeId, noticeType) [unique]
+  }
+}
+
+Table scrap_corporates {
+  id uuid [pk]
+  user uuid [ref: > users.id]
+  corporate uuid [ref: > corporates.id]
+  createdAt timestamp
+  updatedAt timestamp
+
+  indexes {
+    (user, corporate) [unique]
+  }
+}
+
+Table recently_viewed_notices {
+  id uuid [pk]
+  user uuid [ref: > users.id]
+  noticeId uuid
+  noticeType enum
+  schoolNotice uuid [null, ref: > school_notices.id]
+  corporateNotice uuid [null, ref: > job_notices.id]
+  scrap boolean [default: false]
+  viewedAt timestamp
+  updatedAt timestamp
+
+  indexes {
+    (user, noticeId, noticeType) [unique]
+  }
+}
+
+Table study_abroad_checklists {
+  id uuid [pk]
+  user uuid [ref: > users.id]
+  preparing_to_study_abroad_and_finding_information int [default: 0]
+  admission_application_and_acceptance int [default: 0]
+  visa_application_and_issuance int [default: 0]
+  entry_into_korea int [default: 0]
+  school_life int [default: 0]
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+Table corporate_checklists {
+  id uuid [pk]
+  user uuid [ref: > users.id]
+  determining_areas_and_seeking_information int [default: 0]
+  apply_for_public_notice_and_pass int [default: 0]
+  check_and_apply_for_suitable_visa int [default: 0]
+  entry_into_korea int [default: 0]
+  corporate_life int [default: 0]
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+Table memos {
+  id uuid [pk]
+  note text
+  user_id uuid [ref: > users.id]
+  creatorId uuid [null, ref: > users.id]
+  createdAt timestamp
+  updatedAt timestamp
+}

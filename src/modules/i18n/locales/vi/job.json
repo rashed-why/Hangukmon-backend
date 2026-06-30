@@ -1,0 +1,19 @@
+{
+    "messages": {
+        "getAllSuccess": "Danh sách công việc được truy xuất thành công",
+        "getAllFailed": "Lấy danh sách công việc thất bại",
+        "getByIdSuccess": "Lấy thông tin công việc thành công",
+        "getByIdFailed": "Lấy thông tin công việc thất bại",
+        "createSuccess": "Tạo công việc thành công",
+        "createFailed": "Tạo công việc thất bại",
+        "updateSuccess": "Cập nhật công việc thành công",
+        "updateFailed": "Cập nhật công việc thất bại",
+        "deleteSuccess": "Xóa công việc thành công",
+        "deleteFailed": "Xóa công việc thất bại",
+        "notFound": "Không tìm thấy công việc với ID '{id}'",
+        "fetchSuccess": "Lấy danh sách công việc thành công",
+        "fetchFailed": "Lấy danh sách công việc thất bại",
+        "alreadyApplied": "Bạn đã ứng tuyển vào thông báo công việc này.",
+        "applicationNotFound": "Không tìm thấy đơn ứng tuyển cho thông báo công việc này."
+    }
+}

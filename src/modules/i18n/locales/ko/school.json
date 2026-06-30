@@ -1,0 +1,19 @@
+{
+    "messages": {
+        "getAllSuccess": "학교 목록이 성공적으로 검색되었습니다",
+        "getAllFailed": "학교 목록 검색에 실패했습니다",
+        "getByIdSuccess": "학교 정보가 성공적으로 검색되었습니다",
+        "getByIdFailed": "학교 정보 검색에 실패했습니다",
+        "createSuccess": "학교가 성공적으로 생성되었습니다",
+        "createFailed": "학교 생성에 실패했습니다",
+        "updateSuccess": "학교가 성공적으로 업데이트되었습니다",
+        "updateFailed": "학교 업데이트에 실패했습니다",
+        "deleteSuccess": "학교가 성공적으로 삭제되었습니다",
+        "deleteFailed": "학교 삭제에 실패했습니다",
+        "notFound": "ID '{id}'의 학교를 찾을 수 없습니다",
+        "fetchSuccess": "학교 목록이 성공적으로 검색되었습니다",
+        "fetchFailed": "학교 목록 검색에 실패했습니다",
+        "alreadyApplied": "이 학교 공지 사항에 이미 지원하셨습니다.",
+        "applicationNotFound": "이 공지 사항에 대한 신청서를 찾을 수 없습니다."
+    }
+}

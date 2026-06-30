@@ -1,0 +1,17 @@
+{
+    "messages":{
+        "getAllSuccess": "Danh sách doanh nghiệp đã được lấy thành công",
+        "getAllFailed": "Không thể lấy danh sách doanh nghiệp",
+        "getByIdSuccess": "Doanh nghiệp đã được lấy thành công",
+        "getByIdFailed": "Không thể lấy doanh nghiệp",
+        "createSuccess": "Doanh nghiệp đã được tạo thành công",
+        "createFailed": "Không thể tạo doanh nghiệp",
+        "updateSuccess": "Doanh nghiệp đã được cập nhật thành công",
+        "updateFailed": "Không thể cập nhật doanh nghiệp",
+        "deleteSuccess": "Doanh nghiệp đã được xóa thành công",
+        "deleteFailed": "Không thể xóa doanh nghiệp",
+        "notFound": "Không tìm thấy doanh nghiệp với ID '{id}'",
+        "fetchSuccess": "Danh sách doanh nghiệp đã được lấy thành công",
+        "fetchFailed": "Không thể lấy danh sách doanh nghiệp"
+    }
+}

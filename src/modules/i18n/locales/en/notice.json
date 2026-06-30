@@ -1,0 +1,17 @@
+{
+    "messages": {
+        "getAllSuccess": "Notice list retrieved successfully",
+        "getAllFailed": "Failed to retrieve notice list",
+        "getByIdSuccess": "Notice retrieved successfully",
+        "getByIdFailed": "Failed to retrieve notice",
+        "createSuccess": "Notice created successfully",
+        "createFailed": "Failed to create notice",
+        "updateSuccess": "Notice updated successfully",
+        "updateFailed": "Failed to update notice",
+        "deleteSuccess": "Notice deleted successfully",
+        "deleteFailed": "Failed to delete notice",
+        "notFound": "Notice with ID '{id}' not found",
+        "fetchSuccess": "Notice list retrieved successfully",
+        "fetchFailed": "Failed to retrieve notice list"
+    }
+}

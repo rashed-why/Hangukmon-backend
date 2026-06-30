@@ -1,0 +1,16 @@
+{
+    "messages": {
+      "getAllSuccess": "Configs retrieved successfully",
+      "getAllFailed": "Failed to retrieve configs",
+      "createSuccess": "Config created successfully",
+      "createFailed": "Failed to create config",
+      "updateSuccess": "Config updated successfully",
+      "updateFailed": "Failed to update config",
+      "deleteSuccess": "Config deleted successfully",
+      "deleteFailed": "Failed to delete config",
+      "getByKeySuccess": "Config with key {key} found",
+      "getByKeyFailed": "Failed to retrieve config with key {key}",
+      "notFound": "Config with key '{key}' not found"
+    }
+  }
+  

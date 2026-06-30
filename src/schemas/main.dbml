@@ -1,0 +1,507 @@
+Project hangukmun {
+  database_type: "PostgreSQL"
+}
+
+// ========== Enums ==========
+Enum user_role {
+  guest
+  user
+  admin
+}
+
+Enum membership_type {
+  individual
+  university
+  corporate
+  government
+}
+
+Enum phone_verification_purpose {
+  password_reset
+  account_activation
+}
+
+Enum degree_level {
+  high_school
+  associate
+  bachelor
+  master
+  doctorate
+}
+
+Enum file_type {
+  image
+  pdf
+  doc
+  xls
+  ppt
+  mp4
+}
+
+Enum scrap_entity_type {
+  school
+  corporate
+}
+
+Enum scrap_notice_type {
+  job_notice
+  study_abroad_notice
+}
+
+Enum application_progress_status {
+  application_completed
+  document_supplementation
+  document_passing
+  final_passing
+  failed
+}
+
+Enum resume_document_purpose {
+  new_student
+  trf_student
+  employment
+}
+
+Enum resume_document_type {
+  // New Student
+  application_form
+  self_introduction
+  academic_verification_consent
+  high_school_certificate
+  high_school_transcript
+
+  // Transfer Student
+  university_certificate
+  university_transcript
+
+  // Employment
+  personal_resume
+  portfolio
+  related_qualifications
+
+  // Shared
+  foreign_nationality_copy
+  foreign_nationality
+  foreign_nationality_mother
+  family_relationship_certificate
+  alien_registration_copy
+  language_score_report
+  bank_statement
+  korean_course_completion_certificate
+  etc
+}
+
+// ========== Auth & User ==========
+
+
+  Table users {
+    id integer [primary key]
+    email varchar [unique, not null]
+    password varchar [note: 'Hashed password']
+    role user_role [default: 'user']
+    membership_type membership_type [default: 'individual']
+    is_verified boolean [default: false]
+    is_disabled boolean [default: true]
+    created_at timestamp
+    updated_at timestamp
+  }
+
+  Table user_profiles {
+    id integer [primary key]
+    user_id integer [unique, not null]
+    full_name varchar
+    phone varchar [unique, not null]
+    phone_verified boolean [default: false]
+    created_at timestamp
+    updated_at timestamp
+  }
+
+  Table phone_verifications {
+    id integer [primary key]
+    user_id integer [not null]
+    phone varchar
+    otp_code varchar
+    expires_at timestamp
+    verified_at timestamp
+    purpose phone_verification_purpose [not null]
+    created_at timestamp
+  }
+
+  Table email_verifications {
+    id integer [primary key]
+    user_id integer [not null]
+    token varchar [unique, not null]
+    expires_at timestamp
+    verified_at timestamp
+    created_at timestamp
+  }
+
+  Table password_resets {
+    id integer [primary key]
+    user_id integer [not null]
+    reset_token varchar [unique, not null]
+    expires_at timestamp
+    used_at timestamp
+    created_at timestamp
+  }
+
+  Table auth_providers {
+    id integer [primary key]
+    name varchar [unique, not null]
+    created_at timestamp
+  }
+
+  Table user_auth {
+    id integer [primary key]
+    user_id integer [not null]
+    provider_id integer [not null]
+    provider_user_id varchar
+    access_token varchar
+    refresh_token varchar
+    created_at timestamp
+    updated_at timestamp
+  }
+
+  Table login_attempts {
+    id integer [primary key]
+    user_id integer [not null]
+    attempt_count integer [default: 0]
+    last_attempt_at timestamp
+    is_locked boolean [default: false]
+    locked_until timestamp
+    created_at timestamp
+    updated_at timestamp
+  }
+
+// TableGroup comes after the tables
+TableGroup "Authentication & Users" [color: #C45656] {
+  users
+  user_profiles
+  phone_verifications
+  email_verifications
+  password_resets
+  auth_providers
+  user_auth
+  login_attempts
+}
+
+// ========== Study Abroad ==========
+
+  Table study_abroad_notice {
+    id integer [primary key]
+    title varchar [not null]
+    thumbnail_url varchar
+    school_id integer [not null]
+    region varchar
+    qualifications degree_level[]
+    views integer [default: 0]
+    deadline timestamp
+    created_by integer [not null]
+    created_at timestamp
+    updated_at timestamp
+  }
+
+  Table study_abroad_notice_attachments {
+    id integer [primary key]
+    announcement_id integer [not null]
+    file_name varchar
+    file_url varchar
+    file_type file_type
+    created_at timestamp
+  }
+
+  Table schools {
+    id integer [primary key]
+    name varchar [not null]
+    region varchar
+    introduction text
+    address varchar
+    phone_number varchar
+    website_url varchar
+    popular_departments varchar
+    characteristics text
+    employment_rate float
+    freshman_competition_rate float
+    created_by integer [not null]
+    created_at timestamp
+    updated_at timestamp
+  }
+
+  Table school_images {
+    id integer [primary key]
+    school_id integer [not null]
+    image_url varchar [not null]
+    sort_order integer
+    created_at timestamp
+  }
+
+TableGroup "Study Abroad & Schools" {
+
+}
+
+// ========== Corporate & Employment ==========
+
+
+  Table corporates {
+    id integer [primary key]
+    corporate_name varchar [unique, not null]
+    greetings text
+    region varchar [note: 'Provided by external API']
+    sic_code varchar [note: 'Standard Industry Classification']
+    address text
+    phone varchar
+    homepage varchar
+    history varchar
+    number_of_employees integer
+    representative_name varchar
+    created_by integer [not null]
+    created_at timestamp
+    updated_at timestamp
+  }
+
+  Table corporate_images {
+    id integer [primary key]
+    corporate_id integer [not null]
+    image_url varchar
+    alt_text varchar
+    created_at timestamp
+  }
+
+  Table job_notices {
+    id integer [primary key]
+    corporate_id integer [not null]
+    title varchar [not null]
+    description text
+    region varchar
+    career_requirement text
+    view_count integer [default: 0]
+    deadline date
+    created_by integer [not null]
+    created_at timestamp
+    updated_at timestamp
+  }
+
+  Table job_notice_attachments {
+    id integer [primary key]
+    notice_id integer [not null]
+    file_url varchar
+    file_type file_type
+    created_at timestamp
+  }
+
+  Table job_banners {
+    id integer [primary key]
+    title varchar
+    content text
+    is_enabled boolean [default: true]
+    created_by integer [not null]
+    created_at timestamp
+    updated_at timestamp
+  }
+
+TableGroup "Corporate & Employment" {
+}
+
+Table scrap_universities {
+  id integer [primary key]
+  user_id integer [not null]
+  university_id integer [not null]
+  created_at timestamp
+
+  Indexes {
+    (user_id, university_id) [unique]
+  }
+
+  Note: 'A user can scrap a university'
+}
+
+Table scrap_corporates {
+  id integer [primary key]
+  user_id integer [not null]
+  corporate_id integer [not null]
+  created_at timestamp
+
+  Indexes {
+    (user_id, corporate_id) [unique]
+  }
+
+  Note: 'A user can scrap a corporate profile'
+}
+
+Table scrap_job_notices {
+  id integer [primary key]
+  user_id integer [not null]
+  job_notice_id integer [not null]
+  created_at timestamp
+
+  Indexes {
+    (user_id, job_notice_id) [unique]
+  }
+
+  Note: 'A user can scrap a job announcement'
+}
+
+Table scrap_study_abroad_notices {
+  id integer [primary key]
+  user_id integer [not null]
+  study_abroad_id integer [not null]
+  created_at timestamp
+
+  Indexes {
+    (user_id, study_abroad_id) [unique]
+  }
+
+  Note: 'A user can scrap a study abroad opportunity'
+}
+
+// ======================
+// Resumes
+// ======================
+
+Table resumes {
+  id integer [primary key]
+  user_id integer [not null]
+  title varchar
+  gender varchar
+  year_of_birth integer
+  email varchar
+  primary_occupation varchar
+  secondary_occupation varchar
+  jobs_and_skills text
+  self_introduction text
+  desired_salary integer
+  job_seeker_score integer [note: 'Range from 0–100']
+  created_at timestamp
+  updated_at timestamp
+
+  Note: 'Main resume entity, created by user'
+}
+
+Table resume_educations {
+  id integer [primary key]
+  resume_id integer [not null]
+  is_current boolean
+  admission_year integer
+  graduation_year integer
+  school_name varchar
+  majors_and_degrees varchar
+  activity_details text
+}
+
+Table resume_careers {
+  id integer [primary key]
+  resume_id integer [not null]
+  is_newbie boolean
+  is_currently_employed boolean
+  employment_year integer
+  employment_month integer
+  retirement_year integer
+  retirement_month integer
+  company_name varchar
+  department_and_position varchar
+  details text
+}
+
+Table resume_certifications {
+  id integer [primary key]
+  resume_id integer [not null]
+  awarded_activities varchar [note: 'Qualifications, Activities & Awards']
+  award_details varchar [note: 'Qualifications or External activities or Awards']
+  awarded_date timestamp
+}
+
+Table resume_languages {
+  id integer [primary key]
+  resume_id integer [not null]
+  language_name varchar
+  proficiency_level varchar
+  test_details varchar [note: 'e.g Testname/Score/Level']
+}
+
+
+Table resume_documents {
+  id integer [primary key]
+  resume_id integer [not null]
+  purpose resume_document_purpose [not null]
+  document_type resume_document_type [not null]
+
+  file_url varchar [not null]
+  filetype varchar [note: 'Allowed: pdf, jpg']
+  filesize_mb integer [note: 'Max 100MB']
+  uploaded_at timestamp [default: `now()`]
+
+  Note: '''
+  Documents submitted during resume creation, based on purpose.
+  Enums guide the file type per use-case (student, transfer, employment).
+  Max 4 per purpose.
+  '''
+}
+
+// ======================
+// Application Tables
+// ======================
+
+Table study_abroad_application_progress {
+  id integer [primary key]
+  user_id integer [not null]
+  study_abroad_notice_id integer [not null]
+  status application_progress_status [not null]
+  applied_at timestamp
+  updated_at timestamp
+
+  Note: 'Tracks user application to study abroad notice'
+}
+
+Table employment_application_progress {
+  id integer [primary key]
+  user_id integer [not null]
+  job_notice_id integer [not null]
+  status application_progress_status [not null]
+  applied_at timestamp
+  updated_at timestamp
+
+  Note: 'Tracks user application to a job notice'
+}
+
+
+// ========== Relationships ==========
+Ref: user_profiles.user_id > users.id
+Ref: user_auth.user_id > users.id
+Ref: user_auth.provider_id > auth_providers.id
+Ref: email_verifications.user_id > users.id
+Ref: password_resets.user_id > users.id
+Ref: login_attempts.user_id > users.id
+Ref: phone_verifications.user_id > users.id
+
+Ref: study_abroad_notice.school_id > schools.id
+Ref: study_abroad_notice.created_by > users.id
+Ref: study_abroad_notice_attachments.announcement_id > study_abroad_notice.id
+Ref: schools.created_by > users.id
+Ref: school_images.school_id > schools.id
+
+Ref: scrap_universities.user_id > users.id
+Ref: scrap_universities.university_id > schools.id
+Ref: corporate_images.corporate_id > corporates.id
+Ref: job_notices.corporate_id > corporates.id
+Ref: job_notice_attachments.notice_id > job_notices.id
+Ref: corporates.created_by > users.id
+Ref: job_notices.created_by > users.id
+Ref: job_banners.created_by > users.id
+
+Ref: scrap_corporates.user_id > users.id
+Ref: scrap_corporates.corporate_id > corporates.id
+Ref: scrap_job_notices.user_id > users.id
+Ref: scrap_job_notices.job_notice_id > job_notices.id
+Ref: scrap_study_abroad_notices.user_id > users.id
+Ref: scrap_study_abroad_notices.study_abroad_id > study_abroad_notice.id
+
+Ref: resumes.user_id > users.id
+Ref: resume_educations.resume_id > resumes.id
+Ref: resume_careers.resume_id > resumes.id
+Ref: employment_application_progress.user_id > users.id
+Ref: employment_application_progress.job_notice_id > job_notices.id
+Ref: study_abroad_application_progress.user_id > users.id
+Ref: study_abroad_application_progress.study_abroad_notice_id > study_abroad_notice.id
+Ref: resume_documents.resume_id > resumes.id
+Ref: resume_languages.resume_id > resumes.id
+Ref: resume_certifications.resume_id > resumes.id

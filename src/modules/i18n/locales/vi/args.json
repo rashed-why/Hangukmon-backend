@@ -1,0 +1,42 @@
+{
+    "entity": {
+        "checklist": "Danh sách kiểm tra",
+        "config": "Config",
+        "corporate": "Doanh nghiệp",
+        "corporateJobNotice": "Thông báo Doanh nghiệp",
+        "corporateJobApplication": "Đơn xin việc Doanh nghiệp",
+        "schoolJobApplication": "Đơn xin việc Trường học",
+        "job": "Việc làm",
+        "notice": "Thông báo",
+        "jobNotice": "Thông báo Việc làm",
+        "application": "Đơn xin việc",
+        "user": "Người dùng",
+        "school": "Trường học",
+        "schoolApplication": "Đơn xin việc Trường học",
+        "schoolNotice": "Thông báo Trường học",
+        "scrap": "Đơn xin việc",
+        "scrapSchool": "Đơn xin việc Trường học",
+        "scrapJob": "Đơn xin việc",
+        "profile": "Hồ sơ",
+        "resume": "Hồ sơ",
+        "resumeEducation": "Hồ sơ Giáo dục"
+    },
+    "field": {
+        "id": "ID",
+        "createdAt": "Ngày tạo",
+        "updatedAt": "Ngày cập nhật",
+        "deletedAt": "Ngày xóa",
+        "email": "Email",
+        "phone": "Số điện thoại",
+        "name": "Tên",
+        "title": "Tiêu đề",
+        "description": "Mô tả",
+        "status": "Trạng thái",
+        "role": "Vai trò",
+        "type": "Loại",
+        "fileUrl": "URL tệp"
+    },
+    "sub": {
+        "getAccountByPhone": "Tài khoản người dùng theo số điện thoại"
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "messages": {
+        "getAllSuccess": "Checklist items retrieved successfully",
+        "getAllFailed": "Failed to retrieve checklist items",
+        "getByIdSuccess": "Checklist item retrieved successfully",
+        "getByIdFailed": "Failed to retrieve checklist item",
+        "createSuccess": "Checklist item created successfully",
+        "createFailed": "Failed to create checklist item",
+        "updateSuccess": "Checklist item updated successfully",
+        "updateFailed": "Failed to update checklist item",
+        "deleteSuccess": "Checklist item deleted successfully",
+        "deleteFailed": "Failed to delete checklist item",
+        "notFound": "Checklist item with ID '{id}' not found",
+        "fetchSuccess": "Checklist items fetched successfully",
+        "fetchFailed": "Failed to fetch checklist items",
+        "exists": "Checklist already exists for user"
+    }
+}

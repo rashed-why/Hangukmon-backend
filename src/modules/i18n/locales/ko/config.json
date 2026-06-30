@@ -1,0 +1,16 @@
+{
+    "messages": {
+      "getAllSuccess": "구성 요소를 성공적으로 조회했습니다.",
+      "getAllFailed": "구성 요소를 조회하는 데 실패했습니다.",
+      "createSuccess": "구성 요소가 성공적으로 생성되었습니다.",
+      "createFailed": "구성 요소를 생성하는 데 실패했습니다.",
+      "updateSuccess": "구성 요소가 성공적으로 업데이트되었습니다.",
+      "updateFailed": "구성 요소를 업데이트하는 데 실패했습니다.",
+      "deleteSuccess": "구성 요소가 성공적으로 삭제되었습니다.",
+      "deleteFailed": "구성 요소를 삭제하는 데 실패했습니다.",
+      "getByKeySuccess": "키 '{key}'에 해당하는 구성 요소를 찾았습니다.",
+      "getByKeyFailed": "키 '{key}'에 해당하는 구성 요소를 조회하는 데 실패했습니다.",
+      "notFound": "키 '{key}'에 해당하는 구성 요소를 찾을 수 없습니다."
+    }
+  }
+  

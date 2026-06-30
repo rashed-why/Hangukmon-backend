@@ -1,0 +1,29 @@
+{
+    "messages": {
+        "getAllSuccess": "지원서 목록을 성공적으로 가져왔습니다",
+        "getAllFailed": "지원서 목록을 가져오는 데 실패했습니다",
+        "getByIdSuccess": "지원서를 성공적으로 가져왔습니다",
+        "getByIdFailed": "지원서를 가져오는 데 실패했습니다",
+        "createSuccess": "지원서를 성공적으로 생성했습니다",
+        "createFailed": "지원서 생성에 실패했습니다",
+        "updateSuccess": "지원서를 성공적으로 업데이트했습니다",
+        "updateFailed": "지원서 업데이트에 실패했습니다",
+        "deleteSuccess": "지원서를 성공적으로 삭제했습니다",
+        "deleteFailed": "지원서 삭제에 실패했습니다",
+        "notFound": "ID가 '{id}'인 지원서를 찾을 수 없습니다",
+        "fetchSuccess": "지원서 목록을 성공적으로 가져왔습니다",
+        "fetchFailed": "지원서 목록을 가져오는 데 실패했습니다",
+        "unapplySuccess": "지원서를 성공적으로 철회했습니다",
+        "unapplyFailed": "지원서 철회에 실패했습니다",
+        "documentFetched": "지원서 문서를 성공적으로 가져왔습니다",
+        "documentFetchFailed": "지원서 문서를 가져오는 데 실패했습니다",
+        "documentUpdated": "지원서 문서를 성공적으로 업데이트했습니다",
+        "documentUpdateFailed": "지원서 문서 업데이트에 실패했습니다",
+        "statusUpdateSuccess": "지원서 상태를 성공적으로 업데이트했습니다",
+        "statusUpdateFailed": "지원서 상태 업데이트에 실패했습니다",
+        "documentFileDeleted": "지원서 문서 파일을 성공적으로 삭제했습니다",
+        "documentFileDeleteFailed": "지원서 문서 파일 삭제에 실패했습니다",
+        "applySuccess": "지원서가 성공적으로 제출되었습니다",
+        "applyFailed": "지원서 제출에 실패했습니다"
+    }
+}

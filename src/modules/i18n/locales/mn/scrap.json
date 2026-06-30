@@ -1,0 +1,27 @@
+{
+    "messages": {
+        "getAllSuccess": "Хаягдал жагсаалтыг амжилттай татаж авлаа", 
+        "getAllFailed": "Хаягдал жагсаалтыг татаж чадсангүй", 
+        "getByIdSuccess": "Хаягдал амжилттай татагдсан", 
+        "getByIdFailed": "Хаягдал авч чадсангүй", 
+        "createSuccess": "Хаягдал амжилттай үүсгэгдсэн", 
+        "createFailed": "Хаягдал үүсгэж чадсангүй", 
+        "deleteSuccess": "Хаягдал амжилттай устгагдлаа", 
+        "deleteFailed": "Хаягдал устгаж чадсангүй", 
+        "notFound": "'{id}' ID-тай хаягдал олдсонгүй", 
+        "fetchSuccess": "Хаягдал жагсаалтыг амжилттай татаж авлаа", 
+        "fetchFailed": "Хаягдал жагсаалтыг татаж чадсангүй", 
+        "schoolScrapSuccess": "Сургуулийг амжилттай устгалаа", 
+        "schoolScrapFailed": "Сургуулиа хасаж чадсангүй", 
+        "jobScrapSuccess": "Ажлыг амжилттай устгалаа", 
+        "jobScrapFailed": "Ажлыг устгаж чадсангүй", 
+        "schoolUnscrapSuccess": "Сургуулийг амжилттай задалсан", 
+        "schoolUnscrapFailed": "Сургуулийг задалж чадсангүй", 
+        "jobUnscrapSuccess": "Ажлыг амжилттай задалсан", 
+        "jobUnscrapFailed": "Ажлыг задалж чадсангүй", 
+        "noticeScrapSuccess": "Мэдэгдэл амжилттай хасагдсан", 
+        "noticeScrapFailed": "Мэдэгдэл устгаж чадсангүй", 
+        "noticeUnscrapSuccess": "Мэдэгдэл амжилттай арилсан", 
+        "noticeUnscrapFailed": "Мэдэгдэл задалж чадсангүй"
+    }
+}

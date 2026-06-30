@@ -1,0 +1,19 @@
+{
+    "messages": {
+        "getAllSuccess": "School list retrieved successfully",
+        "getAllFailed": "Failed to retrieve school list",
+        "getByIdSuccess": "School retrieved successfully",
+        "getByIdFailed": "Failed to retrieve school",
+        "createSuccess": "School created successfully",
+        "createFailed": "Failed to create school",
+        "updateSuccess": "School updated successfully",
+        "updateFailed": "Failed to update school",
+        "deleteSuccess": "School deleted successfully",
+        "deleteFailed": "Failed to delete school",
+        "notFound": "School with ID '{id}' not found",
+        "fetchSuccess": "School list retrieved successfully",
+        "fetchFailed": "Failed to retrieve school list",
+        "alreadyApplied": "You have already applied to this school notice",
+        "applicationNotFound": "No application found for this notice"
+    }
+}

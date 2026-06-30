@@ -1,0 +1,52 @@
+{
+  "validation": {
+    "required": "Trường này là bắt buộc",
+    "isString": "Trường này phải là chuỗi ký tự",
+    "isBoolean": "Trường này phải là giá trị boolean",
+    "isNumber": "Trường này phải là số",
+    "isEmail": "Trường này phải là địa chỉ email hợp lệ",
+    "minLength": "Không đạt độ dài tối thiểu",
+    "maxLength": "Vượt quá độ dài tối đa"
+  },
+  "VALIDATION_FAILED": "Xác thực không thành công",
+  "VALIDATION.MIN": "Giá trị phải lớn hơn hoặc bằng {constraint1}",
+  "VALIDATION.MAX": "Giá trị phải nhỏ hơn hoặc bằng {constraint1}",
+  "VALIDATION.IS_STRING": "Phải là chuỗi ký tự",
+  "VALIDATION.IS_EMAIL": "Email không hợp lệ",
+  "VALIDATION.IS_NUMBER": "Phải là số",
+  "VALIDATION.REQUIRED": "Trường này là bắt buộc",
+  "VALIDATION.MIN_LENGTH": "Phải có ít nhất {constraint1} ký tự",
+  "VALIDATION.MAX_LENGTH": "Phải có tối đa {constraint1} ký tự",
+  "VALIDATION.IS_PHONE_NUMBER": "Phải là số điện thoại hợp lệ",
+  "VALIDATION.IS_UUID": "Phải là UUID hợp lệ",
+  "VALIDATION.IS_NOT_EMPTY": "Trường này không được để trống",
+  "VALIDATION.IS_OBJECT": "Phải là một đối tượng",
+  "VALIDATION.IS_ARRAY": "Phải là một mảng",
+  "NOT_FOUND": "{entity} không thể tìm thấy",
+  "FORBIDDEN": "Bạn không có quyền thực hiện hành động này",
+  "UNAUTHORIZED": "Bạn không được phép truy cập tài nguyên này",
+  "INTERNAL_SERVER_ERROR": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau",
+  "BAD_REQUEST": "Yêu cầu không hợp lệ. Vui lòng kiểm tra đầu vào - {field} và thử lại.",
+  "invalidId": "ID {entity} không hợp lệ",
+  "invalidUser": "Người dùng không hợp lệ",
+  "invalidOrganization": "ID tổ chức không hợp lệ",
+  "email": {
+      "CredentialsProviderError": "Thông tin xác thực dịch vụ email không hợp lệ hoặc đã hết hạn. Vui lòng liên hệ bộ phận hỗ trợ.",
+      "UnrecognizedClientException": "Dịch vụ email không được phép – kiểm tra thông tin xác thực",
+      "SendingError":"Gửi email không thành công"
+  },
+  "media": {
+      "invalidFileType": "Loại tệp không hợp lệ. Các loại được phép: {types}",
+      "fileTooLarge": "Kích thước tệp vượt quá giới hạn tối đa {maxSize} MB",
+      "uploadFailed": "Tải tệp không thành công. Vui lòng thử lại.",
+      "fileNotFound": "Không tìm thấy tệp",
+      "invalidFileProvided": "Tệp được cung cấp không hợp lệ",
+      "unsupportedFileType": "Loại tệp {type} không được hỗ trợ. Các loại được phép: {validExtensions}",
+      "noFileUploaded": "Chưa tải tệp lên"
+  },
+  "sms": {
+      "SendingError": "Gửi SMS không thành công.  Vui lòng thử lại sau.",
+      "CredentialsProviderError": "Thông tin xác thực dịch vụ SMS không hợp lệ hoặc đã hết hạn. Vui lòng liên hệ bộ phận hỗ trợ.",
+      "UnrecognizedClientException": "Dịch vụ SMS không được phép – kiểm tra thông tin xác thực"
+  } 
+}

@@ -1,0 +1,17 @@
+{
+    "messages": {
+        "getAllSuccess": "Corporate list retrieved successfully",
+        "getAllFailed": "Failed to retrieve corporate list",
+        "getByIdSuccess": "Corporate retrieved successfully",
+        "getByIdFailed": "Failed to retrieve corporate",
+        "createSuccess": "Corporate created successfully",
+        "createFailed": "Failed to create corporate",
+        "updateSuccess": "Corporate updated successfully",
+        "updateFailed": "Failed to update corporate",
+        "deleteSuccess": "Corporate deleted successfully",
+        "deleteFailed": "Failed to delete corporate",
+        "notFound": "Corporate with ID '{id}' not found",
+        "fetchSuccess": "Corporate list retrieved successfully",
+        "fetchFailed": "Failed to retrieve corporate list"
+    }
+}

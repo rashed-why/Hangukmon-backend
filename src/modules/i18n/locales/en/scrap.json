@@ -1,0 +1,27 @@
+{
+    "messages": {
+        "getAllSuccess": "Scrap list fetched successfully",
+        "getAllFailed": "Failed to fetch scrap list",
+        "getByIdSuccess": "Scrap fetched successfully",
+        "getByIdFailed": "Failed to fetch scrap",
+        "createSuccess": "Scrap created successfully",
+        "createFailed": "Failed to create scrap",
+        "deleteSuccess": "Scrap deleted successfully",
+        "deleteFailed": "Failed to delete scrap",
+        "notFound": "Scrap with ID '{id}' not found",
+        "fetchSuccess": "Scrap list fetched successfully",
+        "fetchFailed": "Failed to fetch scrap list",
+        "schoolScrapSuccess": "School scrapped successfully",
+        "schoolScrapFailed": "Failed to scrap school",
+        "jobScrapSuccess": "Job scrapped successfully",
+        "jobScrapFailed": "Failed to scrap job",
+        "schoolUnscrapSuccess": "School unscrapped successfully",
+        "schoolUnscrapFailed": "Failed to unscrap school",
+        "jobUnscrapSuccess": "Job unscrapped successfully",
+        "jobUnscrapFailed": "Failed to unscrap job",
+        "noticeScrapSuccess": "Notice scrapped successfully",
+        "noticeScrapFailed": "Failed to scrap notice",
+        "noticeUnscrapSuccess": "Notice unscrapped successfully",
+        "noticeUnscrapFailed": "Failed to unscrap notice"
+    }
+}

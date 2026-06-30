@@ -1,0 +1,52 @@
+{
+  "validation": {
+    "required": "이 필드는 필수입니다",
+    "isString": "이 필드는 문자열이어야 합니다",
+    "isBoolean": "이 필드는 불리언 값이어야 합니다",
+    "isNumber": "이 필드는 숫자여야 합니다",
+    "isEmail": "유효한 이메일 주소여야 합니다",
+    "minLength": "최소 길이를 충족하지 못했습니다",
+    "maxLength": "최대 길이를 초과했습니다"
+  },
+  "VALIDATION_FAILED": "유효성 검사에 실패했습니다",
+  "VALIDATION.MIN": "{constraint1} 이상이어야 합니다",
+  "VALIDATION.MAX": "{constraint1} 이하여야 합니다",
+  "VALIDATION.IS_STRING": "문자열이어야 합니다",
+  "VALIDATION.IS_EMAIL": "유효한 이메일 형식이 아닙니다",
+  "VALIDATION.IS_NUMBER": "숫자여야 합니다",
+  "VALIDATION.REQUIRED": "이 필드는 필수입니다",
+  "VALIDATION.MIN_LENGTH": "{constraint1}자 이상이어야 합니다",
+  "VALIDATION.MAX_LENGTH": "{constraint1}자 이하여야 합니다",
+  "VALIDATION.IS_PHONE_NUMBER": "유효한 전화번호 형식이 아닙니다",
+  "VALIDATION.IS_UUID": "유효한 UUID 형식이 아닙니다",
+  "VALIDATION.IS_NOT_EMPTY": "이 필드는 비어 있을 수 없습니다",
+  "VALIDATION.IS_OBJECT": "객체 형식이어야 합니다",
+  "VALIDATION.IS_ARRAY": "배열 형식이어야 합니다",
+  "NOT_FOUND": "{entity}을(를) 찾을 수 없습니다",
+  "FORBIDDEN": "이 작업을 수행할 권한이 없습니다.",
+  "UNAUTHORIZED": "이 리소스에 접근할 수 있는 권한이 없습니다.",
+  "INTERNAL_SERVER_ERROR": "예기치 않은 오류가 발생했습니다. 나중에 다시 시도하십시오.",
+  "BAD_REQUEST": "잘못된 요청입니다. 입력한 내용({field})을 확인하고 다시 시도하십시오.",
+  "invalidId": "잘못된 {entity} ID가 제공되었습니다",
+  "invalidUser": "잘못된 사용자",
+  "invalidOrganization": "잘못된 조직 ID가 제공되었습니다",
+  "email": {
+      "CredentialsProviderError": "이메일 서비스 자격 증명이 잘못되었거나 만료되었습니다. 지원팀에 문의하십시오.",
+      "UnrecognizedClientException": "이메일 서비스 권한 없음 – 자격 증명을 확인하십시오",
+      "SendingError":"이메일 전송에 실패했습니다"
+  },
+  "media": {
+      "invalidFileType": "잘못된 파일 형식입니다. 허용되는 형식: {types}",
+      "fileTooLarge": "파일 크기가 최대 {maxSize} MB 제한을 초과했습니다",
+      "uploadFailed": "파일 업로드에 실패했습니다. 다시 시도하십시오.",
+      "fileNotFound": "파일을 찾을 수 없습니다",
+      "invalidFileProvided": "잘못된 파일이 제공되었습니다",
+      "unsupportedFileType": "지원되지 않는 {type} 파일 형식입니다. 허용되는 형식: {validExtensions}",
+      "noFileUploaded": "업로드된 파일이 없습니다"
+  },
+  "sms": {
+      "SendingError": "SMS 전송에 실패했습니다. 나중에 다시 시도하십시오.",
+      "CredentialsProviderError": "SMS 서비스 자격 증명이 잘못되었거나 만료되었습니다. 지원팀에 문의하십시오.",
+      "UnrecognizedClientException": "SMS 서비스 권한 없음 – 자격 증명을 확인하십시오"
+  }
+}

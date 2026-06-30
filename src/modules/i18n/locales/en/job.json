@@ -1,0 +1,19 @@
+{
+    "messages": {
+        "getAllSuccess": "Job list retrieved successfully",
+        "getAllFailed": "Failed to retrieve job list",
+        "getByIdSuccess": "Job retrieved successfully",
+        "getByIdFailed": "Failed to retrieve job",
+        "createSuccess": "Job created successfully",
+        "createFailed": "Failed to create job",
+        "updateSuccess": "Job updated successfully",
+        "updateFailed": "Failed to update job",
+        "deleteSuccess": "Job deleted successfully",
+        "deleteFailed": "Failed to delete job",
+        "notFound": "Job with ID '{id}' not found",
+        "fetchSuccess": "Job list retrieved successfully",
+        "fetchFailed": "Failed to retrieve job list",
+        "alreadyApplied": "You have already applied to this job notice",
+        "applicationNotFound": "No application found for this notice"
+    }
+}

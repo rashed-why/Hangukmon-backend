@@ -1,0 +1,102 @@
+// Hangukmon Architecture DBML
+// This diagram represents the architecture layers and module dependencies
+
+// Layer 1: Application Framework
+Table NestJS_Application {
+  component "Framework"
+  value "NestJS"
+  structure "Modular"
+  apis "REST"
+  documentation "Swagger/OpenAPI"
+  validation "class-validator"
+  i18n "nestjs-i18n"
+}
+
+// Layer 2: Feature Modules
+Table Auth_Module {
+  component "Services"
+  value "AuthService, TokenService"
+  controllers "AuthController"
+  guards "JwtAuthGuard, RolesGuard"
+  strategies "JwtStrategy"
+  dependency "UserModule"
+}
+
+Table User_Module {
+  component "Services"
+  value "UserService, ProfileService"
+  controllers "UserController, ProfileController"
+  entities "User, UserProfile, EmailVerification"
+  repositories "UserRepository"
+}
+
+Table School_Module {
+  component "Services"
+  value "SchoolService, SchoolNoticeService"
+  controllers "SchoolController, SchoolNoticeController"
+  entities "School, SchoolNotice, SchoolImage"
+  dependency "UserModule"
+}
+
+Table Resume_Module {
+  component "Services" 
+  value "ResumeService, CareerService, EducationService"
+  controllers "ResumeController"
+  entities "Resume, StudyResume, ResumeCareer, ResumeEducation"
+  dependency "UserModule"
+}
+
+Table Application_Module {
+  component "Services"
+  value "ApplicationService, ApplicationDocumentService"
+  controllers "SchoolApplicationController, JobApplicationController"
+  entities "SchoolApplication, JobApplication, ApplicationDocuments"
+  dependency "UserModule, SchoolModule, ResumeModule"
+}
+
+Table Corporate_Module {
+  component "Services"
+  value "CorporateService, JobNoticeService"
+  controllers "CorporateController, JobNoticeController"
+  entities "Corporate, JobNotice"
+  dependency "UserModule"
+}
+
+Table Media_Module {
+  component "Services"
+  value "MediaUploadService"
+  controllers "MediaController"
+  providers "S3Client, LocalFileStorage"
+}
+
+Table Common_Module {
+  component "Pipes"
+  value "ValidationPipe"
+  filters "HttpExceptionFilter"
+  helpers "ResponseHelper, ExceptionHelper"
+  interceptors "TransformInterceptor"
+}
+
+// Layer 3: Data Access
+Table TypeORM_Layer {
+  component "ORM"
+  value "TypeORM"
+  migrations "64+ migrations"
+  entities "30+ entity models"
+  repositories "Custom repositories"
+  transactions "Transaction support"
+}
+
+// Layer 4: Database
+Table PostgreSQL_Database {
+  component "Engine"
+  value "PostgreSQL"
+  schema "30+ tables"
+  extensions "uuid-ossp"
+  indexes "Unique constraints, Foreign keys"
+  relationships "One-to-one, One-to-many, Many-to-many"
+}
+
+// Module organization (no relationships, just visual organization)
+// In DBML we can't define architectural relationships directly as in UML
+// So we're using a table-based representation instead

@@ -1,0 +1,27 @@
+{
+    "messages": {
+        "getAllSuccess": "스크랩 목록을 성공적으로 가져왔습니다",
+        "getAllFailed": "스크랩 목록을 가져오는 데 실패했습니다",
+        "getByIdSuccess": "스크랩을 성공적으로 가져왔습니다",
+        "getByIdFailed": "스크랩을 가져오는 데 실패했습니다",
+        "createSuccess": "스크랩이 성공적으로 생성되었습니다",
+        "createFailed": "스크랩 생성에 실패했습니다",
+        "deleteSuccess": "스크랩이 성공적으로 삭제되었습니다",
+        "deleteFailed": "스크랩 삭제에 실패했습니다",
+        "notFound": "ID가 '{id}'인 스크랩을 찾을 수 없습니다",
+        "fetchSuccess": "스크랩 목록을 성공적으로 가져왔습니다",
+        "fetchFailed": "스크랩 목록을 가져오는 데 실패했습니다",
+        "schoolScrapSuccess": "학교가 성공적으로 폐기되었습니다",
+        "schoolScrapFailed": "학교를 폐기하지 못했습니다",
+        "jobScrapSuccess": "작업이 성공적으로 폐기되었습니다",
+        "jobScrapFailed": "작업을 스크랩하지 못했습니다",
+        "schoolUnscrapSuccess": "학교가 성공적으로 폐기 해제되었습니다",
+        "schoolUnscrapFailed": "학교 스크랩을 취소하지 못했습니다",
+        "jobUnscrapSuccess": "작업 스크랩이 성공적으로 취소되었습니다",
+        "jobUnscrapFailed": "작업 스크랩을 취소하지 못했습니다",
+        "noticeScrapSuccess": "공지 사항이 성공적으로 폐기되었습니다",
+        "noticeScrapFailed": "공지 스크랩에 실패했습니다",
+        "noticeUnscrapSuccess": "알림이 성공적으로 스크랩 취소되었습니다",
+        "noticeUnscrapFailed": "공지 스크랩을 취소하지 못했습니다."
+    }
+}

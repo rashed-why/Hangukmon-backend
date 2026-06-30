@@ -1,0 +1,29 @@
+{
+    "messages": {
+      "getAllSuccess": "Danh sách ứng dụng được truy xuất thành công",
+      "getAllFailed": "Lấy danh sách ứng dụng thất bại",
+      "getByIdSuccess": "Lấy thông tin ứng dụng thành công",
+      "getByIdFailed": "Lấy thông tin ứng dụng thất bại",
+      "createSuccess": "Tạo ứng dụng thành công",
+      "createFailed": "Tạo ứng dụng thất bại",
+      "updateSuccess": "Cập nhật ứng dụng thành công",
+      "updateFailed": "Cập nhật ứng dụng thất bại",
+      "deleteSuccess": "Xóa ứng dụng thành công",
+      "deleteFailed": "Xóa ứng dụng thất bại",
+      "notFound": "Không tìm thấy ứng dụng với ID '{id}'",
+      "fetchSuccess": "Lấy danh sách ứng dụng thành công",
+      "fetchFailed": "Lấy danh sách ứng dụng thất bại",
+      "unapplySuccess": "Ứng dụng đã được rút thành công",
+      "unapplyFailed": "Hủy ứng dụng thất bại",
+      "documentFetched": "Lấy tài liệu ứng dụng thành công",
+      "documentFetchFailed": "Lấy tài liệu ứng dụng thất bại",
+      "documentUpdated": "Cập nhật tài liệu ứng dụng thành công",
+      "documentUpdateFailed": "Cập nhật tài liệu ứng dụng thất bại",
+      "statusUpdateSuccess": "Cập nhật trạng thái ứng dụng thành công",
+      "statusUpdateFailed": "Cập nhật trạng thái ứng dụng thất bại",
+      "documentFileDeleted": "Xóa tệp tài liệu ứng dụng thành công",
+      "documentFileDeleteFailed": "Xóa tệp tài liệu ứng dụng thất bại",
+      "applySuccess": "Ứng dụng đã được gửi thành công",
+      "applyFailed": "Gửi ứng dụng thất bại"
+    }
+}

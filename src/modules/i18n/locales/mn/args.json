@@ -1,0 +1,42 @@
+{
+    "entity": {
+        "checklist": "Шалгах хуудас", 
+        "config": "Тохиргоо", 
+        "corporate": "Корпоратив", 
+        "corporateJobNotice": "Байгууллагын мэдэгдэл", 
+        "corporateJobApplication": "Байгууллагын ажлын өргөдөл", 
+        "schoolJobApplication": "Сургуулийн ажилд орох өргөдөл", 
+        "job": "Ажил", 
+        "notice": "Мэдэгдэл", 
+        "jobMotice": "Ажлын мэдэгдэл", 
+        "application": "Application", 
+        "user": "Хэрэглэгч", 
+        "school": "Сургууль", 
+        "schoolApplication": "Сургуулийн өргөдөл", 
+        "schoolNotice": "Сургуулийн мэдэгдэл", 
+        "scrap": "Хаягдал", 
+        "scrapSchool": "Хаягдал сургууль", 
+        "scrapJob": "Хаягдал ажил", 
+        "profile": "Профайл",
+        "resume": "Резюме", 
+        "resumeEducation": "Боловсролыг үргэлжлүүлэх"
+    },
+    "field": {
+        "id": "ID", 
+        "createdAt": "Үүсгэсэн", 
+        "updatedAt": "Шинэчлэгдсэн", 
+        "deletedAt": "Устгасан", 
+        "email": "Имэйл", 
+        "phone": "Утас", 
+        "нэр": "Нэр", 
+        "гарчиг": "Гарчиг", 
+        "description": "Тодорхойлолт", 
+        "статус": "Төлөв", 
+        "role": "Үүрэг", 
+        "төрөл": "Төрөл", 
+        "fileUrl": "Файлын URL"
+    },
+    "sub": {
+        "getAccountByPhone": "Утасны дугаараар хэрэглэгчийн бүртгэл"    
+    }
+}

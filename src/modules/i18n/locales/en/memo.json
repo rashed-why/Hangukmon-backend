@@ -1,0 +1,12 @@
+{
+  "messages": {
+    "createSuccess": "Memo created successfully",
+    "updateSuccess": "Memo updated successfully",
+    "deleteSuccess": "Memo deleted successfully",
+    "fetchSuccess": "Memo(s) fetched successfully",
+    "createFailed": "Failed to create memo",
+    "updateFailed": "Failed to update memo",
+    "deleteFailed": "Failed to delete memo",
+    "fetchFailed": "Failed to fetch memo(s)"
+  }
+}

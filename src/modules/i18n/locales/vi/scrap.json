@@ -1,0 +1,29 @@
+{
+    "messages": {
+        "getAllSuccess": "Đã tìm nạp danh sách phế liệu thành công",
+        "getAllFailed": "Không thể tìm nạp danh sách phế liệu",
+        "getByIdSuccess": "Đã tìm nạp phế liệu thành công",
+        "getByIdFailed": "Không thể tìm nạp phế liệu",
+        "createSuccess": "Đã tạo phế liệu thành công",
+        "createFailed": "Không thể tạo phế liệu",
+        "updateSuccess": "Đã cập nhật phế liệu thành công",
+        "updateFailed": "Không thể cập nhật phế liệu",
+        "deleteSuccess": "Đã xóa phế liệu thành công",
+        "deleteFailed": "Không thể xóa phế liệu",
+        "notFound": "Không tìm thấy phế liệu với ID '{id}'",
+        "fetchSuccess": "Đã tìm nạp danh sách phế liệu thành công",
+        "fetchFailed": "Không thể tìm nạp danh sách phế liệu",
+        "schoolScrapSuccess": "Trường học đã được loại bỏ thành công",
+        "schoolScrapFailed": "Không thể loại bỏ trường học",
+        "jobScrapSuccess": "Đã loại bỏ công việc thành công",
+        "jobScrapFailed": "Không thể loại bỏ công việc",
+        "schoolUnscrapSuccess": "Trường học được hủy bỏ thành công",
+        "schoolUnscrapFailed": "Không thể loại bỏ trường học",
+        "jobUnscrapSuccess": "Đã hủy công việc thành công",
+        "jobUnscrapFailed": "Không thể hủy công việc",
+        "noticeScrapSuccess": "Thông báo được loại bỏ thành công",
+        "noticeScrapFailed": "Không thể loại bỏ thông báo",
+        "noticeUnscrapSuccess": "Thông báo đã được hủy thành công",
+        "noticeUnscrapFailed": "Không thể hủy thông báo"
+    }
+}

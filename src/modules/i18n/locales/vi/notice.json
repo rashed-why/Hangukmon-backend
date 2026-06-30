@@ -1,0 +1,16 @@
+{
+    "messages": {
+      "getAllSuccess": "Lấy danh sách doanh nghiệp thành công",
+      "getAllFailed": "Lấy danh sách doanh nghiệp thất bại",
+      "getByIdSuccess": "Lấy thông tin doanh nghiệp thành công",
+      "getByIdFailed": "Lấy thông tin doanh nghiệp thất bại",
+      "createSuccess": "Tạo doanh nghiệp thành công",
+      "createFailed": "Tạo doanh nghiệp thất bại",
+      "updateSuccess": "Cập nhật doanh nghiệp thành công",
+      "updateFailed": "Cập nhật doanh nghiệp thất bại",
+      "deleteSuccess": "Xóa doanh nghiệp thành công",
+      "deleteFailed": "Xóa doanh nghiệp thất bại",
+      "notFound": "Không tìm thấy doanh nghiệp với ID '{id}'",
+      "fetchSuccess": "Lấy danh sách doanh nghiệp thành công"
+    }
+}

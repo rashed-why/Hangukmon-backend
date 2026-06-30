@@ -1,0 +1,29 @@
+{
+    "messages": {
+        "getAllSuccess": "Application list retrieved successfully",
+        "getAllFailed": "Failed to retrieve application list",
+        "getByIdSuccess": "Application retrieved successfully",
+        "getByIdFailed": "Failed to retrieve application",
+        "createSuccess": "Application created successfully",
+        "createFailed": "Failed to create application",
+        "updateSuccess": "Application updated successfully",
+        "updateFailed": "Failed to update application",
+        "deleteSuccess": "Application deleted successfully",
+        "deleteFailed": "Failed to delete application",
+        "notFound": "Application with ID '{id}' not found",
+        "fetchSuccess": "Application list retrieved successfully",
+        "fetchFailed": "Failed to retrieve application list",
+        "unapplySuccess": "Application withdrawn successfully",
+        "unapplyFailed": "Failed to withdraw application",
+        "documentFetched": "Application documents retrieved successfully",
+        "documentFetchFailed": "Failed to retrieve application documents",
+        "documentUpdated": "Application documents updated successfully",
+        "documentUpdateFailed": "Failed to update application documents",
+        "statusUpdateSuccess": "Application status updated successfully",
+        "statusUpdateFailed": "Failed to update application status",
+        "documentFileDeleted": "Application document file deleted successfully",
+        "documentFileDeleteFailed": "Failed to delete application document file",
+        "applySuccess": "Successfully applied to the school notice",
+        "applyFailed": "Failed to apply to the school notice"
+    }
+}

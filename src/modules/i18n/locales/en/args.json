@@ -1,0 +1,42 @@
+{
+    "entity": {
+        "checklist": "Checklist",
+        "config": "Config",
+        "corporate": "Corporate",
+        "corporateJobNotice": "Corporate Notice",
+        "corporateJobApplication": "Corporate Job Application",
+        "schoolJobApplication": "School Job Application",
+        "job": "Job",
+        "notice": "Notice",
+        "jobNotice": "Job Notice",
+        "application": "Application",
+        "user": "User",
+        "school": "School",
+        "schoolApplication": "School Application",
+        "schoolNotice": "School Notice",
+        "scrap": "Scrap",
+        "scrapSchool": "Scrap School",
+        "scrapJob": "Scrap Job",
+        "profile": "Profile",
+        "resume": "Resume",
+        "resumeEducation": "Resume Education"
+    },
+    "field": {
+        "id": "ID",
+        "createdAt": "Created At",
+        "updatedAt": "Updated At",
+        "deletedAt": "Deleted At",
+        "email": "Email",
+        "phone": "Phone",
+        "name": "Name",
+        "title": "Title",
+        "description": "Description",
+        "status": "Status",
+        "role": "Role",
+        "type": "Type",
+        "fileUrl": "File URL"
+    },
+    "sub": {
+        "getAccountByPhone": "User account by phone number"
+    }
+}

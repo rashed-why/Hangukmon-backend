@@ -1,0 +1,12 @@
+{
+  "messages": {
+    "createSuccess": "메모가 성공적으로 생성되었습니다",
+    "updateSuccess": "메모가 성공적으로 업데이트되었습니다",
+    "deleteSuccess": "메모가 성공적으로 삭제되었습니다",
+    "fetchSuccess": "메모를 성공적으로 가져왔습니다",
+    "createFailed": "메모 생성에 실패했습니다",
+    "updateFailed": "메모 업데이트에 실패했습니다",
+    "deleteFailed": "메모 삭제에 실패했습니다",
+    "fetchFailed": "메모 가져오기에 실패했습니다"
+  }
+}

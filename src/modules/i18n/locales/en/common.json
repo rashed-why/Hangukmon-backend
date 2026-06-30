@@ -1,0 +1,52 @@
+{
+  "validation": {
+    "required": "This field is required",
+    "isString": "This field must be a string",
+    "isBoolean": "This field must be a boolean",
+    "isNumber": "This field must be a number",
+    "isEmail": "This field must be a valid email address",
+    "minLength": "Minimum length not met",
+    "maxLength": "Maximum length exceeded"
+  },
+  "VALIDATION_FAILED": "Validation failed",
+  "VALIDATION.MIN": "Value must not be less than {constraint1}",
+  "VALIDATION.MAX": "Value must not be greater than {constraint1}",
+  "VALIDATION.IS_STRING": "Must be a string",
+  "VALIDATION.IS_EMAIL": "Invalid email",
+  "VALIDATION.IS_NUMBER": "Must be a number",
+  "VALIDATION.REQUIRED": "This field is required",
+  "VALIDATION.MIN_LENGTH": "Must be at least {constraint1} characters long",
+  "VALIDATION.MAX_LENGTH": "Must be at most {constraint1} characters long",
+  "VALIDATION.IS_PHONE_NUMBER": "Must be a valid phone number",
+  "VALIDATION.IS_UUID": "Must be a valid UUID",
+  "VALIDATION.IS_NOT_EMPTY": "This field must not be empty",
+  "VALIDATION.IS_OBJECT": "Must be an object",
+  "VALIDATION.IS_ARRAY": "Must be an array",
+  "NOT_FOUND": "The {entity} could not be found",
+  "FORBIDDEN": "You do not have permission to perform this action",
+  "UNAUTHORIZED": "You are not authorized to access this resource",
+  "INTERNAL_SERVER_ERROR": "An unexpected error occurred. Please try again later",
+  "BAD_REQUEST": "Invalid request. Please check your input - {field} and try again.",
+  "invalidId": "Invalid {entity} ID provided",
+  "invalidUser": "Invalid user",
+  "invalidOrganization": "Invalid organization ID provided",
+  "email": {
+      "CredentialsProviderError": "Email service credentials are invalid or expired. Please contact support.",
+      "UnrecognizedClientException": "Email service unauthorized – check credentials",
+      "SendingError":"Failed to send email"
+  },
+  "media": {
+      "invalidFileType": "Invalid file type. Allowed types: {types}",
+      "fileTooLarge": "File size exceeds the maximum limit of {maxSize} MB",
+      "uploadFailed": "File upload failed. Please try again.",
+      "fileNotFound": "File not found",
+      "invalidFileProvided": "Invalid file provided",
+      "unsupportedFileType": "Unsupported {type} file type. Allowed types: {validExtensions}",
+      "noFileUploaded": "No file uploaded"
+  },
+  "sms": {
+      "SendingError": "Failed to send SMS.  Please try again later.",
+      "CredentialsProviderError": "SMS service credentials are invalid or expired. Please contact support.",
+      "UnrecognizedClientException": "SMS service unauthorized – check credentials"
+  }
+}
